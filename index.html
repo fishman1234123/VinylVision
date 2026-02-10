@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vinyl Vision | Sustainable Record Player</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0D0D0D;
+            --accent: #8B1538;
+            --accent-secondary: #A91D3A;
+            --accent-light: #C7253E;
+            --warm: #D84A5C;
+            --bg: #F5F5F5;
+            --text: #1A1A1A;
+            --text-muted: #666666;
+            --card-bg: #FFFFFF;
+        }
+
+        body {
+            font-family: 'DM Sans', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4 {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            line-height: 1.1;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(250, 251, 252, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(139, 21, 56, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .btn {
+            padding: 0.875rem 2rem;
+            border: none;
+            border-radius: 100px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            display: inline-block;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+            color: var(--primary);
+            box-shadow: 0 4px 20px rgba(139, 21, 56, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(139, 21, 56, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 140px 2rem 100px;
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -200px;
+            right: -200px;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(139, 21, 56, 0.15), transparent);
+            border-radius: 50%;
+            z-index: -1;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+            animation: fadeInUp 0.8s ease-out 0.2s backwards;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.8s ease-out 0.4s backwards;
+        }
+
+        .hero-badges {
+            display: flex;
+            gap: 2rem;
+            margin-top: 3rem;
+            animation: fadeInUp 0.8s ease-out 0.6s backwards;
+        }
+
+        .badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        .badge-icon {
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.75rem;
+        }
+
+        .hero-visual {
+            position: relative;
+            animation: fadeIn 1s ease-out 0.4s backwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .product-showcase {
+            background: linear-gradient(135deg, var(--primary), #1a1f3a);
+            border-radius: 32px;
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(10, 14, 39, 0.3);
+        }
+
+        .product-showcase::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(139, 21, 56, 0.1), transparent);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(-30px, -30px) rotate(10deg); }
+        }
+
+        .product-image-placeholder {
+            width: 100%;
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, rgba(139, 21, 56, 0.1), rgba(169, 29, 58, 0.1));
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .vinyl-disc {
+            width: 280px;
+            height: 280px;
+            background: linear-gradient(135deg, #1a1f3a, #0A0E27);
+            border-radius: 50%;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            animation: spinSlow 12s linear infinite;
+        }
+
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .vinyl-disc::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            background: var(--accent);
+            border-radius: 50%;
+            box-shadow: 0 0 30px rgba(139, 21, 56, 0.5);
+        }
+
+        .vinyl-disc::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 200px;
+            height: 200px;
+            border: 2px solid rgba(139, 21, 56, 0.2);
+            border-radius: 50%;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 100px 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            font-size: 1.125rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 24px;
+            border: 1px solid rgba(139, 21, 56, 0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(139, 21, 56, 0.15);
+            border-color: var(--accent);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        /* Product Details */
+        .product-details {
+            padding: 100px 2rem;
+            background: var(--primary);
+            color: white;
+        }
+
+        .product-details-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: center;
+        }
+
+        .product-specs {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            padding: 3rem;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .spec-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .spec-item:last-child {
+            border-bottom: none;
+        }
+
+        .spec-label {
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .spec-value {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .product-info h2 {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .product-info p {
+            font-size: 1.125rem;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Pricing Section */
+        .pricing {
+            padding: 100px 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: var(--card-bg);
+            border-radius: 32px;
+            padding: 4rem;
+            border: 2px solid var(--accent);
+            box-shadow: 0 30px 60px rgba(139, 21, 56, 0.2);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-card::before {
+            content: 'BEST VALUE';
+            position: absolute;
+            top: 2rem;
+            right: -3rem;
+            background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+            color: var(--primary);
+            padding: 0.5rem 4rem;
+            font-weight: 700;
+            font-size: 0.875rem;
+            transform: rotate(45deg);
+        }
+
+        .price {
+            font-size: 5rem;
+            font-weight: 800;
+            margin: 2rem 0;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .price-features {
+            list-style: none;
+            margin: 3rem 0;
+            text-align: left;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .price-features li {
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .price-features li::before {
+            content: '✓';
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        /* CTA Section */
+        .cta {
+            padding: 100px 2rem;
+            background: linear-gradient(135deg, var(--primary), #1a1f3a);
+            text-align: center;
+            color: white;
+        }
+
+        .cta h2 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta p {
+            font-size: 1.25rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 3rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: rgba(255, 255, 255, 0.8);
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand h3 {
+            font-size: 1.5rem;
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links h4 {
+            color: white;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            display: block;
+            padding: 0.5rem 0;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.875rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .product-details-container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .price {
+                font-size: 3.5rem;
+            }
+
+            .cta h2 {
+                font-size: 2.5rem;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <img src="vinyl-vision-logo.png" alt="Vinyl Vision Logo">
+                </div>
+                VINYL VISION
+            </a>
+            <ul class="nav-links">
+                <li><a href="#features">Features</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#buy" class="btn btn-primary">Pre-Order Now</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Vinyl Nostalgia. Digital Freedom.</h1>
+            <p>Experience the ritual of vinyl without the waste. Write any song to a reusable disc, drop the needle, and stream your music through Spotify while watching it spin.</p>
+            <div class="hero-cta">
+                <a href="#buy" class="btn btn-primary">Pre-Order for $150</a>
+                <a href="#how-it-works" class="btn btn-secondary">Learn More</a>
+            </div>
+            <div class="hero-badges">
+                <div class="badge">
+                    <div class="badge-icon">♻</div>
+                    <span>100% Sustainable</span>
+                </div>
+                <div class="badge">
+                    <div class="badge-icon">∞</div>
+                    <span>Unlimited Songs</span>
+                </div>
+                <div class="badge">
+                    <div class="badge-icon">♪</div>
+                    <span>Spotify Integration</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="product-showcase">
+                <div class="product-image-placeholder">
+                    <div class="vinyl-disc"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="section-header">
+            <h2>The Future of Analog</h2>
+            <p>Combining the best of both worlds: the physical experience you love with the digital flexibility you need.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🎵</div>
+                <h3>Write Any Song</h3>
+                <p>Use our custom marker to write any song or playlist onto a reusable acrylic disc. No limitations, no buying vinyl.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📸</div>
+                <h3>Smart Camera Tech</h3>
+                <p>Integrated cameras read your disc's markings and stream the exact song through the Spotify API in real-time.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">♻️</div>
+                <h3>Zero Waste</h3>
+                <p>Made from recycled plastics and 3D-printed parts. One reusable disc replaces hundreds of vinyl records.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎧</div>
+                <h3>Premium Sound</h3>
+                <p>Crystal-clear digital audio quality through Spotify, far superior to traditional vinyl surface noise.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3>Save Money</h3>
+                <p>No more buying expensive vinyl records. One device, unlimited music. The player pays for itself.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">✨</div>
+                <h3>Full Ritual</h3>
+                <p>Place the disc, drop the needle, watch it spin. The complete vinyl experience without compromise.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Details -->
+    <section class="product-details" id="how-it-works">
+        <div class="product-details-container">
+            <div class="product-info">
+                <h2>How It Works</h2>
+                <p>Our revolutionary system bridges analog nostalgia with digital convenience. Write your favorite songs onto a reusable acrylic disc using our special marker.</p>
+                <p>When you place the disc and drop the needle, built-in cameras instantly read the disc's markings and stream your chosen music through the Spotify API.</p>
+                <p>The result? The tactile joy of vinyl with unlimited song selection, perfect audio quality, and zero environmental impact.</p>
+            </div>
+            <div class="product-specs">
+                <div class="spec-item">
+                    <span class="spec-label">Material</span>
+                    <span class="spec-value">Recycled Plastics</span>
+                </div>
+                <div class="spec-item">
+                    <span class="spec-label">Audio Source</span>
+                    <span class="spec-value">Spotify API</span>
+                </div>
+                <div class="spec-item">
+                    <span class="spec-label">Disc Type</span>
+                    <span class="spec-value">Reusable Acrylic</span>
+                </div>
+                <div class="spec-item">
+                    <span class="spec-label">Reading Tech</span>
+                    <span class="spec-value">Integrated Cameras</span>
+                </div>
+                <div class="spec-item">
+                    <span class="spec-label">Design</span>
+                    <span class="spec-value">Modular & 3D Printed</span>
+                </div>
+                <div class="spec-item">
+                    <span class="spec-label">Songs Per Disc</span>
+                    <span class="spec-value">Unlimited</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="pricing" id="pricing">
+        <div class="section-header">
+            <h2>Pre-Order Today</h2>
+            <p>Be among the first to experience the future of vinyl. Limited early-bird pricing.</p>
+        </div>
+        <div class="pricing-card">
+            <h3>Entry-Level Model</h3>
+            <div class="price">$150</div>
+            <ul class="price-features">
+                <li>Complete vinyl-style record player</li>
+                <li>2 reusable acrylic discs included</li>
+                <li>Custom disc marker</li>
+                <li>Spotify integration (subscription required)</li>
+                <li>Recycled plastic construction</li>
+                <li>Off-the-shelf quality electronics</li>
+                <li>Simplified mechanical design</li>
+                <li>Small-batch, modular assembly</li>
+                <li>1-year warranty</li>
+                <li>Free shipping in the US</li>
+            </ul>
+            <a href="#buy" class="btn btn-primary" style="font-size: 1.125rem; padding: 1.125rem 3rem;">Pre-Order Now</a>
+            <p style="margin-top: 1.5rem; color: var(--text-muted); font-size: 0.875rem;">Estimated delivery: Q3 2026</p>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta" id="buy">
+        <h2>Ready to Revolutionize Your Music?</h2>
+        <p>Join the waitlist and be the first to experience sustainable vinyl. Limited quantities available for our initial production run.</p>
+        <a href="/cdn-cgi/l/email-protection#2f464149406f594641564359465c464041014c4042105c5a4d454a4c5b127f5d4a02605d4b4a5d0f66415e5a465d56" class="btn btn-primary" style="font-size: 1.125rem; padding: 1.125rem 3rem;">Join the Waitlist</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h3>VINYL VISION</h3>
+                <p>Reimagining vinyl for a sustainable future. Combining the nostalgia of analog with the freedom of digital.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Product</h4>
+                <ul>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#how-it-works">How It Works</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Our Story</a></li>
+                    <li><a href="#">Sustainability</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Follow</h4>
+                <ul>
+                    <li><a href="#">Instagram</a></li>
+                    <li><a href="#">TikTok</a></li>
+                    <li><a href="#">Twitter</a></li>
+                    <li><a href="#">YouTube</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Vinyl Vision. All rights reserved. Made with ♻️ for a
